@@ -43,13 +43,21 @@ fraction of every member's heavy atoms; `timeout` bounds each MCS call (s).
 
 ## Examples
 
-**Positional isomers collapse to one structure.** The three chlorophenols above
-become one core with `R1 = Cl` at one of three positions; the ester stays alone.
+**Positional isomers collapse to one structure.** Four candidates in:
+
+<img src="assets/in_basic.svg" width="660">
+
+Two Markush structures out: the chlorophenols share one core with `R1 = Cl`
+at one of three positions; the ester stays alone.
 
 <img src="assets/ex_basic_1.svg" width="300"> <img src="assets/ex_basic_2.svg" width="300">
 
-**LC-MS/MS candidate list** (`examples/quick_demo.py`): 8 candidates for
-paracetamol-related peaks become 3 Markush structures.
+**LC-MS/MS candidate list** (`examples/quick_demo.py`). Eight candidates for
+paracetamol-related peaks in:
+
+<img src="assets/in_lcms.svg" width="660">
+
+Three Markush structures out:
 
 <img src="assets/ex_lcms_1.svg" width="300"> <img src="assets/ex_lcms_2.svg" width="300"> <img src="assets/ex_lcms_3.svg" width="300">
 
