@@ -4,8 +4,8 @@ import pytest
 from rdkit import Chem
 from rdkit.Chem import rdMolEnumerator
 
-import markushlite as ml
-from markushlite import H, Markush, MarkushError, PositionVariation, RGroup
+import markush as ml
+from markush import H, Markush, MarkushError, PositionVariation, RGroup
 
 
 def mols(*smis):

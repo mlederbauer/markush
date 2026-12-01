@@ -1,6 +1,6 @@
 """Candidates in, Markush structures out."""
 
-import markushlite as ml
+import markush as ml
 
 # e.g. candidates from MS/MS where the Cl position on the ring is unresolved,
 # plus an unrelated candidate

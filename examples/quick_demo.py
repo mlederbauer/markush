@@ -8,7 +8,7 @@ so you have several positional isomers per peak, plus unrelated hits.
 from rdkit import Chem
 from rdkit.Chem import Draw
 
-import markushlite as ml
+import markush as ml
 
 candidates = {
     # peak 1: +O (hydroxylation) somewhere on the ring of acetanilide

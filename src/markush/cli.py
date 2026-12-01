@@ -1,4 +1,4 @@
-"""Command line: ``markushlite candidates.smi [-o out.json] [--svg out.svg]``."""
+"""Command line: ``markush candidates.smi [-o out.json] [--svg out.svg]``."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from .result import markush
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(prog="markushlite", description="Group molecules into exact Markush structures.")
+    p = argparse.ArgumentParser(prog="markush", description="Group molecules into exact Markush structures.")
     p.add_argument("input", help=".smi / .sdf file ('-' for stdin SMILES lines)")
     p.add_argument("-o", "--json", help="write structures as JSON")
     p.add_argument("--svg", help="write one SVG per structure (adds _<n> to the name)")

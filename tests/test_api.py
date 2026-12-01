@@ -3,9 +3,9 @@ import json
 import pytest
 from rdkit import Chem
 
-import markushlite as ml
-from markushlite.cli import main
-from markushlite.describe import fragment_name
+import markush as ml
+from markush.cli import main
+from markush.describe import fragment_name
 
 PHENOLS = ["Oc1ccccc1Cl", "Oc1cccc(Cl)c1", "Oc1ccc(Cl)cc1"]
 

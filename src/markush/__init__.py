@@ -1,6 +1,6 @@
-"""markushlite: group molecules into exact Markush structures, and enumerate them back.
+"""markush: group molecules into exact Markush structures, and enumerate them back.
 
-    import markushlite as ml
+    import markush as ml
     result = ml.markush(["Oc1ccccc1Cl", "Oc1cccc(Cl)c1", "Oc1ccc(Cl)cc1"])
     print(result)
 """
