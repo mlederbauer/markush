@@ -43,25 +43,26 @@ fraction of every member's heavy atoms; `timeout` bounds each MCS call (s).
 
 ## Examples
 
-**Positional isomers collapse to one structure.** Four candidates in:
+Three chlorophenol isomers and an ester go in:
 
 <img src="assets/in_basic.svg" width="660">
 
-Two Markush structures out: the chlorophenols share one core with `R1 = Cl`
-at one of three positions; the ester stays alone.
+Two Markush structures come out. The chlorophenols share one core with
+`R1 = Cl` at one of three positions, and the ester stays alone.
 
 <img src="assets/ex_basic_1.svg" width="300"> <img src="assets/ex_basic_2.svg" width="300">
 
-**LC-MS/MS candidate list** (`examples/quick_demo.py`). Eight candidates for
-paracetamol-related peaks in:
+A longer case, from `examples/quick_demo.py`: eight candidates for
+paracetamol-related LC-MS/MS peaks, where the data can't say which ring position
+carries the group.
 
 <img src="assets/in_lcms.svg" width="660">
 
-Three Markush structures out:
+They reduce to three Markush structures:
 
 <img src="assets/ex_lcms_1.svg" width="300"> <img src="assets/ex_lcms_2.svg" width="300"> <img src="assets/ex_lcms_3.svg" width="300">
 
-**And back:** `m.enumerate()` expands a hand-built Markush
+Going the other way, `m.enumerate()` expands a hand-built Markush
 (`RGroup(0, (H, F, Cl))` x `RGroup(3, (H, OH))`) into its 6 members.
 
 <img src="assets/ex_enum.svg" width="660">
@@ -69,7 +70,7 @@ Three Markush structures out:
 ## The guarantee
 
 The structures in `markush(mols)` have members that, taken together, are
-**exactly** the valid, unique input molecules: nothing missing, nothing extra,
+exactly the valid, unique input molecules: nothing missing, nothing extra,
 no overlaps. Identity is RDKit canonical isomeric SMILES (so enantiomers,
 isotopes and charges are distinct; tautomers are not merged).
 
