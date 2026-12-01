@@ -1,9 +1,9 @@
-# markushlite
+# markush
 
 Turn a set of candidate molecules into **exact** Markush structures.
 
 ```python
-import markushlite as ml
+import markush as ml
 
 result = ml.markush(["Oc1ccccc1Cl", "Oc1cccc(Cl)c1", "Oc1ccc(Cl)cc1", "CCOC(=O)c1ccccc1"])
 print(result)
@@ -25,7 +25,7 @@ Bad entries (empty, unparseable, wrong type) never raise; they are listed in
 `result.skipped` with a reason. Command line:
 
 ```bash
-markushlite candidates.smi -o markush.json --svg markush.svg
+markush candidates.smi -o markush.json --svg markush.svg
 ```
 
 ```python
@@ -40,6 +40,23 @@ result.to_svg("out.svg")    # drawings with legend: out_1.svg, out_2.svg, ...
 Options: `strip_salts=True` keeps the largest fragment of multi-component inputs;
 `min_core_fraction` (default 0.5) requires the core to be at least that
 fraction of every member's heavy atoms; `timeout` bounds each MCS call (s).
+
+## Examples
+
+**Positional isomers collapse to one structure.** The three chlorophenols above
+become one core with `R1 = Cl` at one of three positions; the ester stays alone.
+
+<img src="assets/ex_basic_1.svg" width="300"> <img src="assets/ex_basic_2.svg" width="300">
+
+**LC-MS/MS candidate list** (`examples/quick_demo.py`): 8 candidates for
+paracetamol-related peaks become 3 Markush structures.
+
+<img src="assets/ex_lcms_1.svg" width="300"> <img src="assets/ex_lcms_2.svg" width="300"> <img src="assets/ex_lcms_3.svg" width="300">
+
+**And back:** `m.enumerate()` expands a hand-built Markush
+(`RGroup(0, (H, F, Cl))` x `RGroup(3, (H, OH))`) into its 6 members.
+
+<img src="assets/ex_enum.svg" width="660">
 
 ## The guarantee
 
@@ -77,7 +94,7 @@ members are the Cartesian product of all site choices. You can also build
 Markush objects by hand:
 
 ```python
-from markushlite import Markush, RGroup, PositionVariation, H
+from markush import Markush, RGroup, PositionVariation, H
 m = Markush(Chem.MolFromSmiles("c1ccccc1"),
             [RGroup(0, (H, ("*F",), ("*Cl",))), RGroup(3, (H, ("*O",)))])
 m.count()                     # 6 combinations (upper bound; symmetry can merge some)
